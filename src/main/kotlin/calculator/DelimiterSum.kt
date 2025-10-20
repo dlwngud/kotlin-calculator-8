@@ -1,16 +1,18 @@
 package calculator
 
 class DelimiterSum {
+    val inputValidator = InputValidator()
     fun splitAndSum(input: String): Int {
         if (input.isEmpty()) {
             return 0
         }
         val delimiters = parseCustomDelimiter(input)
         val content = extractContent(input)
-        val numbers = content.split(*delimiters.toTypedArray()).map { it.trim().toInt() }
+        val numbers = content.split(*delimiters.toTypedArray())
+        inputValidator.validateInput(numbers)
         var sum = 0
         for (num in numbers) {
-            sum += num
+            sum += num.trim().toInt()
         }
         return sum
     }
